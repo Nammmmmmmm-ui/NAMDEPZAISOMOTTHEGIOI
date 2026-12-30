@@ -1,0 +1,2695 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyễn Hoàng Bảo Nam — Trang cá nhân</title>
+  <meta name="description" content="Trang giới thiệu cá nhân của Nguyễn Hoàng Bảo Nam (12A1 - THCS & THPT Lý Văn Lâm) cùng những đam mê: FPV, Cầu lông và Nhiếp ảnh." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090a0d;
+      --surface: #111318;
+      --surface-2: #171a21;
+      --surface-glass: rgba(17, 19, 24, 0.78);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f4f5f7;
+      --text-2: #a8aebc;
+      --text-3: #8b93a3;
+      --accent-fpv: #38bdf8;
+      --accent-badminton: #34d399;
+      --accent-photo: #f59e0b;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: dark;
+      background-color: var(--bg);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    /* Soft ambient backdrop glows */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.22;
+    }
+
+    .orb-1 {
+      width: 520px;
+      height: 520px;
+      background: #1d4ed8;
+      top: -220px;
+      left: -140px;
+    }
+
+    .orb-2 {
+      width: 460px;
+      height: 460px;
+      background: #0f766e;
+      top: 18%;
+      right: -180px;
+      opacity: 0.14;
+    }
+
+    .orb-3 {
+      width: 420px;
+      height: 420px;
+      background: #b45309;
+      bottom: -200px;
+      left: 30%;
+      opacity: 0.11;
+    }
+
+    /* Fine architectural grid mask */
+    .ambient::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 85% 65% at 50% 10%, #000 20%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 10%, #000 20%, transparent 100%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Scroll progress line */
+    .scroll-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-fpv), var(--accent-badminton), var(--accent-photo));
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(9, 10, 13, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+    }
+
+    .nav-menu a {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-2);
+      padding: 6px 16px;
+      border-radius: 999px;
+      transition: color 0.2s var(--ease), background 0.2s var(--ease);
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-2);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* ================= HERO & ABOUT ================= */
+    .hero {
+      padding: 76px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-2);
+      margin-bottom: 24px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-badminton);
+      box-shadow: 0 0 10px var(--accent-badminton);
+    }
+
+    .hero-greeting {
+      font-size: 1rem;
+      color: var(--text-2);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .hero-name {
+      font-size: clamp(2.45rem, 5.2vw, 4.15rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      margin-bottom: 20px;
+      background: linear-gradient(180deg, #ffffff 15%, #9ca3af 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-lead {
+      font-size: 1.06rem;
+      color: var(--text-2);
+      max-width: 50ch;
+      margin-bottom: 32px;
+      line-height: 1.72;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: transform 0.22s var(--ease), background 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: #090a0d;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: #ffffff;
+      box-shadow: 0 12px 30px rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    /* Personal Info Card */
+    .profile-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.01));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    .profile-card-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profile-monogram {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(52, 211, 153, 0.16));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .profile-card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .profile-card-sub {
+      font-size: 0.85rem;
+      color: var(--text-2);
+      margin-top: 2px;
+    }
+
+    .info-rows {
+      display: grid;
+      gap: 11px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(9, 10, 13, 0.55);
+      border: 1px solid var(--border);
+    }
+
+    .info-label {
+      font-size: 0.84rem;
+      color: var(--text-3);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .info-value {
+      font-size: 0.91rem;
+      font-weight: 600;
+      color: var(--text);
+      text-align: right;
+    }
+
+    .profile-foot {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-3);
+    }
+
+    .passion-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .p-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    /* ================= DIVIDER ================= */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+      margin: 12px 0;
+    }
+
+    /* ================= PASSIONS OVERVIEW ================= */
+    .passions {
+      padding: 72px 0 88px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 40px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+    }
+
+    .section-subtitle {
+      font-size: 0.96rem;
+      color: var(--text-2);
+      max-width: 42ch;
+    }
+
+    .passion-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    /* Sleek Passion Trigger Card (NO dumped specs!) */
+    .passion-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      width: 100%;
+      min-height: 360px;
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease), background 0.35s var(--ease);
+    }
+
+    .passion-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(360px circle at 50% 0%, var(--card-glow), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.4s var(--ease);
+      pointer-events: none;
+    }
+
+    .passion-card[data-passion="fpv"] {
+      --card-accent: var(--accent-fpv);
+      --card-glow: rgba(56, 189, 248, 0.16);
+    }
+    .passion-card[data-passion="badminton"] {
+      --card-accent: var(--accent-badminton);
+      --card-glow: rgba(52, 211, 153, 0.16);
+    }
+    .passion-card[data-passion="photo"] {
+      --card-accent: var(--accent-photo);
+      --card-glow: rgba(245, 158, 11, 0.16);
+    }
+
+    .passion-card:hover,
+    .passion-card:focus-visible {
+      transform: translateY(-6px);
+      border-color: var(--card-accent);
+      background: var(--surface-2);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--card-glow);
+      outline: none;
+    }
+
+    .passion-card:hover::before,
+    .passion-card:focus-visible::before {
+      opacity: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-3);
+      letter-spacing: 0.08em;
+      transition: color 0.3s var(--ease);
+    }
+
+    .passion-card:hover .card-num {
+      color: var(--card-accent);
+    }
+
+    .card-pill {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    .card-visual {
+      position: relative;
+      z-index: 1;
+      height: 150px;
+      display: grid;
+      place-items: center;
+      margin: 12px 0;
+    }
+
+    .card-visual svg {
+      width: 118px;
+      height: 118px;
+      transition: transform 0.55s var(--ease);
+    }
+
+    .passion-card:hover .card-visual svg {
+      transform: scale(1.07);
+    }
+
+    /* Micro-animations on hover */
+    .fpv-rotor {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .passion-card:hover .fpv-rotor {
+      animation: spinRotor 0.9s linear infinite;
+    }
+    .passion-card:hover .fpv-rotor.ccw {
+      animation-direction: reverse;
+    }
+    @keyframes spinRotor {
+      to { transform: rotate(360deg); }
+    }
+
+    .aperture-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.7s var(--ease);
+    }
+    .passion-card:hover .aperture-ring {
+      transform: rotate(60deg);
+    }
+
+    .shuttle-float {
+      transition: transform 0.5s var(--ease);
+    }
+    .passion-card:hover .shuttle-float {
+      transform: translate(6px, -8px) rotate(-8deg);
+    }
+
+    .card-body {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--text-2);
+      margin-bottom: 22px;
+    }
+
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--card-accent);
+      margin-top: auto;
+    }
+
+    .card-cta svg {
+      transition: transform 0.25s var(--ease);
+    }
+
+    .passion-card:hover .card-cta svg {
+      transform: translateX(5px);
+    }
+
+    /* Hint line below cards */
+    .passions-hint {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-3);
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--text-3);
+    }
+
+    .footer-inner strong {
+      color: var(--text-2);
+      font-weight: 600;
+    }
+
+    /* ================= INTERACTIVE DETAIL MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(5, 6, 8, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s var(--ease), visibility 0.28s var(--ease);
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-dialog {
+      --modal-accent: var(--accent-fpv);
+      --modal-glow: rgba(56, 189, 248, 0.14);
+      position: relative;
+      width: 100%;
+      max-width: 1400px;
+      height: 96vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 26px;
+      background:
+        radial-gradient(600px circle at 85% 0%, var(--modal-glow), transparent 55%),
+        #0d0f14;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+      transform: translateY(20px) scale(0.97);
+      transition: transform 0.34s var(--ease);
+    }
+
+    .modal-backdrop.open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--modal-accent);
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .modal-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-2);
+      margin-top: 5px;
+    }
+
+    .modal-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.04);
+      display: grid;
+      place-items: center;
+      color: var(--text-2);
+      flex-shrink: 0;
+      transition: all 0.2s var(--ease);
+    }
+
+    .modal-close:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.1);
+      transform: rotate(90deg);
+    }
+
+    /* Sub-category Tabs inside Modal */
+    .modal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 16px 28px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 10, 13, 0.35);
+    }
+
+    .modal-tab {
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      background: rgba(255, 255, 255, 0.02);
+      transition: all 0.2s var(--ease);
+    }
+
+    .modal-tab:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .modal-tab.active {
+      color: #090a0d;
+      background: var(--modal-accent);
+      border-color: var(--modal-accent);
+      font-weight: 600;
+    }
+
+    /* Scrollable Detail Body + Sleek Custom Scrollbar */
+    .modal-body {
+      padding: 16px 20px 20px;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      flex: 1;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+    }
+
+    .modal-body::-webkit-scrollbar {
+      width: 8px;
+    }
+    .modal-body::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .modal-body::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+    .modal-body::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.34);
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+
+    /* ======= BETAFPV-STYLE PRODUCT SHOWCASE ======= */
+    .showcase-stack {
+      display: grid;
+      gap: 32px;
+    }
+
+    .showcase-hero {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Main Gallery + Clickable Thumbnails */
+    .gallery-col {
+      display: grid;
+      gap: 12px;
+    }
+
+    .media-frame {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background:
+        radial-gradient(circle at 50% 45%, var(--modal-glow), transparent 68%),
+        #080a0f;
+      display: grid;
+      place-items: center;
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .thumb-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .thumb-btn {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: rgba(255, 255, 255, 0.025);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 4px;
+      font-size: 0.67rem;
+      color: var(--text-3);
+      transition: all 0.2s var(--ease);
+    }
+
+    .thumb-btn img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .thumb-btn span {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      line-height: 1.2;
+      font-weight: 500;
+    }
+
+    .thumb-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .thumb-btn.active {
+      border-color: var(--modal-accent);
+      background: var(--modal-glow);
+      color: var(--text);
+      box-shadow: 0 0 0 1px var(--modal-glow);
+    }
+
+    /* Key Highlight Bullet List (BETAFPV style) */
+    .bullet-points {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .bullet-points li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 1rem;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+
+    .bullet-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.56em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--modal-accent);
+    }
+
+    .bullet-points strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .showcase-hero,
+    .metric-strip,
+    .showcase-section {
+      scroll-margin-top: 64px;
+    }
+
+    /* Sticky Jump Bar inside Modal */
+    .sticky-jump-bar {
+      position: sticky;
+      top: -26px;
+      z-index: 15;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 12px;
+      margin: -6px 0;
+      border-radius: 12px;
+      background: rgba(13, 15, 20, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong);
+    }
+
+    .jump-nav-link {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      transition: all 0.2s var(--ease);
+    }
+
+    .jump-nav-link:hover {
+      color: #090a0d;
+      background: var(--modal-accent);
+    }
+
+    /* Key Specs Metric Strip */
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .metric-tile {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      transition: border-color 0.2s var(--ease);
+    }
+
+    .metric-tile:hover {
+      border-color: var(--modal-accent);
+    }
+
+    .metric-val {
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .metric-val span {
+      color: var(--modal-accent);
+    }
+
+    .metric-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-3);
+      margin-top: 4px;
+    }
+
+    /* Paired / Recommended Gear Row */
+    .combo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .combo-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.025);
+      transition: all 0.22s var(--ease);
+    }
+
+    .combo-card:hover {
+      border-color: var(--modal-accent);
+      background: var(--modal-glow);
+      transform: translateY(-2px);
+    }
+
+    .combo-k {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--modal-accent);
+    }
+
+    .combo-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .combo-sub {
+      font-size: 0.7rem;
+      color: var(--text-2);
+    }
+
+    .combo-arrow {
+      color: var(--modal-accent);
+      flex-shrink: 0;
+    }
+
+    .media-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      padding: 16px;
+      width: 100%;
+      color: var(--text-2);
+    }
+
+    .media-placeholder svg {
+      width: 58px;
+      height: 58px;
+      opacity: 0.9;
+      flex-shrink: 0;
+    }
+
+    .media-ph-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .media-ph-path {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--text-3);
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px dashed var(--border-strong);
+      background: rgba(255, 255, 255, 0.03);
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .showcase-info {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .showcase-badge {
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 0.53rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--modal-accent);
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--modal-glow);
+      border: 1px solid color-mix(in srgb, var(--modal-accent) 38%, transparent);
+    }
+
+    .showcase-name {
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--text);
+    }
+
+    .showcase-desc {
+      font-size: 0.7rem;
+      color: var(--text-2);
+      line-height: 1.65;
+    }
+
+    .showcase-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.62rem;
+      font-weight: 600;
+      transition: all 0.2s var(--ease);
+    }
+
+    .jump-btn.primary {
+      background: var(--modal-accent);
+      color: #090a0d;
+    }
+    .jump-btn.primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .jump-btn.ghost {
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+    }
+    .jump-btn.ghost:hover {
+      border-color: var(--modal-accent);
+      background: var(--modal-glow);
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-3);
+      margin-top: 2px;
+    }
+
+    /* Video Block */
+    .showcase-section {
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+    }
+
+    .subsec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .subsec-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.53rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--modal-accent);
+      margin-bottom: 3px;
+    }
+
+    .subsec-title {
+      font-size: 0.79rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subsec-note {
+      font-size: 0.64rem;
+      color: var(--text-2);
+    }
+
+    .video-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      max-width: 720px;
+      max-height: 62vh;
+      margin: 0 auto;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background:
+        radial-gradient(circle at 50% 50%, var(--modal-glow), transparent 65%),
+        linear-gradient(160deg, #0d1016, #07080b);
+      display: grid;
+      place-items: center;
+    }
+
+    .video-frame video,
+    .video-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .video-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      padding: 24px;
+    }
+
+    .play-ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 1px solid var(--modal-accent);
+      background: var(--modal-glow);
+      display: grid;
+      place-items: center;
+      color: var(--modal-accent);
+    }
+
+    .video-ph-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .video-ph-sub {
+      font-size: 0.84rem;
+      color: var(--text-2);
+      max-width: 44ch;
+    }
+
+    .video-ph-paths {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Spec Row with Buy Link */
+    .spec-item.with-link {
+      grid-template-columns: 140px 1fr auto;
+    }
+
+    .buy-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-2);
+      white-space: nowrap;
+      transition: all 0.2s var(--ease);
+    }
+
+    .buy-link:hover {
+      color: #090a0d;
+      background: var(--modal-accent);
+      border-color: var(--modal-accent);
+      transform: translateY(-1px);
+    }
+
+    /* Horizontal Device Cards (TX / Goggles) */
+    .device-stack {
+      display: grid;
+      gap: 20px;
+    }
+
+    .device-row {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 22px;
+      align-items: center;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: rgba(9, 10, 13, 0.5);
+      transition: border-color 0.25s var(--ease);
+    }
+
+    .device-row:hover {
+      border-color: var(--modal-accent);
+    }
+
+    .device-row .media-frame {
+      aspect-ratio: 16 / 10;
+    }
+
+    .device-info {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .device-name {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .device-meta {
+      font-size: 0.9rem;
+      color: var(--text-2);
+      line-height: 1.6;
+    }
+
+    .detail-panel {
+      animation: fadeSlide 0.28s var(--ease);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .detail-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .detail-heading {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .detail-note {
+      font-size: 0.85rem;
+      color: var(--text-2);
+    }
+
+    .copy-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-2);
+      white-space: nowrap;
+      transition: all 0.2s var(--ease);
+    }
+
+    .copy-chip:hover {
+      color: var(--text);
+      border-color: var(--modal-accent);
+      background: var(--modal-glow);
+    }
+
+    .spec-list {
+      display: grid;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: rgba(9, 10, 13, 0.52);
+    }
+
+    .spec-item {
+      display: grid;
+      grid-template-columns: 155px 1fr;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.16s ease;
+    }
+
+    .spec-item:last-child {
+      border-bottom: none;
+    }
+
+    .spec-item:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .spec-k {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-3);
+    }
+
+    .spec-v {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Feature cards inside modal (for TX, Goggles, Badminton, Camera) */
+    .gear-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .gear-card {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: rgba(9, 10, 13, 0.56);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.2s var(--ease);
+    }
+
+    .gear-card:hover {
+      border-color: var(--modal-accent);
+    }
+
+    .gear-card-label {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--modal-accent);
+    }
+
+    .gear-card-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .gear-card-meta {
+      font-size: 0.85rem;
+      color: var(--text-2);
+    }
+
+    /* Modal Footer Navigation */
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 20px;
+      border-top: 1px solid var(--border);
+      background: rgba(9, 10, 13, 0.45);
+      flex-shrink: 0;
+    }
+
+    .modal-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-2);
+      transition: all 0.2s var(--ease);
+    }
+
+    .modal-nav-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .modal-hint {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--text-3);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: var(--text);
+      color: #090a0d;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 999px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s var(--ease), transform 0.24s var(--ease);
+      z-index: 300;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    body.modal-open .toast {
+      top: 24px;
+      bottom: auto;
+      transform: translateX(-50%) translateY(-18px);
+    }
+
+    body.modal-open .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.38s var(--ease), transform 0.38s var(--ease);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .passion-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .passion-card:last-child {
+        grid-column: span 2;
+        min-height: 290px;
+      }
+      .nav-tag {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 46px 0 42px;
+      }
+      .passions {
+        padding: 48px 0 64px;
+      }
+      .passion-grid {
+        grid-template-columns: 1fr;
+      }
+      .passion-card:last-child {
+        grid-column: span 1;
+        min-height: 310px;
+      }
+      .passion-card {
+        min-height: 310px;
+      }
+      .nav-menu a {
+        padding: 6px 12px;
+        font-size: 0.82rem;
+      }
+      .modal-header,
+      .modal-tabs,
+      .modal-body,
+      .modal-footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .spec-item,
+      .spec-item.with-link {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .buy-link {
+        justify-self: start;
+      }
+      .showcase-hero,
+      .device-row,
+      .combo-grid {
+        grid-template-columns: 1fr;
+      }
+      .metric-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .sticky-jump-bar {
+        top: -20px;
+      }
+      .media-frame {
+        aspect-ratio: auto;
+        min-height: 184px;
+      }
+      .media-placeholder svg {
+        width: 48px;
+        height: 48px;
+      }
+      .modal-hint {
+        display: none;
+      }
+      .info-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+      .info-value {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
+
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- ========== NAVBAR ========== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#about" class="nav-brand">
+        <span class="nav-avatar" style="padding: 0; overflow: hidden; display: grid;">
+          <img src="https://ik.imagekit.io/dp5t5rpjh/SOURCE/AVT/TBS.png?updatedAt=1798633023509" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.parentElement.innerText='N';" />
+        </span>
+        <span>Bảo Nam</span>
+      </a>
+      <nav class="nav-menu" aria-label="Điều hướng chính">
+        <a href="#about" class="active">Giới thiệu</a>
+        <a href="#passions">Đam mê</a>
+      </nav>
+      <div class="nav-tag">12A1 · Lý Văn Lâm</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== HERO & THÔNG TIN CÁ NHÂN ========== -->
+    <section id="about" class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            Hồ sơ cá nhân
+          </div>
+          <p class="hero-greeting">Xin chào, mình là</p>
+          <h1 class="hero-name">Nguyễn Hoàng<br />Bảo Nam</h1>
+          <p class="hero-lead">
+            Học sinh lớp 12A1 trường THCS &amp; THPT Lý Văn Lâm. Ngoài giờ học, mình dành thời gian cho ba đam mê riêng biệt: bay FPV Drone, đánh cầu lông và nhiếp ảnh.
+          </p>
+          <div class="hero-actions">
+            <a href="#passions" class="btn btn-primary">
+              Khám phá đam mê
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+            </a>
+            <button type="button" class="btn btn-outline" id="quickFpvBtn">
+              Mở nhanh FPV
+            </button>
+          </div>
+        </div>
+
+        <aside class="profile-card reveal" aria-label="Thông tin cá nhân">
+          <div class="profile-card-head">
+            <div class="profile-monogram" style="padding: 0; overflow: hidden;">
+              <img src="https://ik.imagekit.io/dp5t5rpjh/SOURCE/AVT/MMG.jpg?updatedAt=1798633023504" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.parentElement.innerText='BN';" />
+            </div>
+            <div>
+              <div class="profile-card-title">Thông tin cá nhân</div>
+              <div class="profile-card-sub">Tóm tắt nhanh</div>
+            </div>
+          </div>
+
+          <div class="info-rows">
+            <div class="info-row">
+              <span class="info-label">Họ và tên</span>
+              <span class="info-value">Nguyễn Hoàng Bảo Nam</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Ngày sinh</span>
+              <span class="info-value">06/07/2009</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Trường</span>
+              <span class="info-value">THCS &amp; THPT Lý Văn Lâm</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Lớp</span>
+              <span class="info-value">12A1</span>
+            </div>
+          </div>
+
+          <div class="profile-foot">
+            <span id="ageLabel">03 đam mê chính</span>
+            <span class="passion-dots" title="FPV · Cầu lông · Nhiếp ảnh">
+              <span class="p-dot" style="background: var(--accent-fpv)"></span>
+              <span class="p-dot" style="background: var(--accent-badminton)"></span>
+              <span class="p-dot" style="background: var(--accent-photo)"></span>
+            </span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="section-divider"></div>
+    </div>
+
+    <!-- ========== ĐAM MÊ CỦA TÔI (CHỈ HIỆN MỤC, CLICK ĐỂ XEM CHI TIẾT) ========== -->
+    <section id="passions" class="passions">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">02 / Đam mê cá nhân</div>
+            <h2 class="section-title">Đam mê của tôi</h2>
+          </div>
+          <p class="section-subtitle">
+             Nhấn vào từng mục bên dưới để mở thông tin và thiết bị chi tiết.
+          </p>
+        </div>
+
+        <div class="passion-grid">
+          <!-- Card 1: FPV -->
+          <button type="button" class="passion-card reveal" data-passion="fpv" aria-haspopup="dialog">
+            <div class="card-top">
+              <span class="card-num">01</span>
+              <span class="card-pill">4 hạng mục</span>
+            </div>
+
+            <div class="card-visual" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M28 28 L92 92 M92 28 L28 92" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
+                <rect x="47" y="42" width="26" height="36" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                <circle cx="60" cy="48" r="3" fill="#38bdf8"/>
+                <g transform="translate(28,28)">
+                  <g class="fpv-rotor">
+                    <circle r="18" stroke="#38bdf8" stroke-opacity="0.35" stroke-dasharray="5 4" stroke-width="1.5"/>
+                    <line x1="-15" y1="0" x2="15" y2="0" stroke="#e0f2fe" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="0" y1="-15" x2="0" y2="15" stroke="#e0f2fe" stroke-width="2.2" stroke-linecap="round"/>
+                  </g>
+                  <circle r="4" fill="#38bdf8"/>
+                </g>
+                <g transform="translate(92,28)">
+                  <g class="fpv-rotor ccw">
+                    <circle r="18" stroke="#38bdf8" stroke-opacity="0.35" stroke-dasharray="5 4" stroke-width="1.5"/>
+                    <line x1="-15" y1="0" x2="15" y2="0" stroke="#e0f2fe" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="0" y1="-15" x2="0" y2="15" stroke="#e0f2fe" stroke-width="2.2" stroke-linecap="round"/>
+                  </g>
+                  <circle r="4" fill="#38bdf8"/>
+                </g>
+                <g transform="translate(28,92)">
+                  <g class="fpv-rotor ccw">
+                    <circle r="18" stroke="#38bdf8" stroke-opacity="0.35" stroke-dasharray="5 4" stroke-width="1.5"/>
+                    <line x1="-15" y1="0" x2="15" y2="0" stroke="#e0f2fe" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="0" y1="-15" x2="0" y2="15" stroke="#e0f2fe" stroke-width="2.2" stroke-linecap="round"/>
+                  </g>
+                  <circle r="4" fill="#38bdf8"/>
+                </g>
+                <g transform="translate(92,92)">
+                  <g class="fpv-rotor">
+                    <circle r="18" stroke="#38bdf8" stroke-opacity="0.35" stroke-dasharray="5 4" stroke-width="1.5"/>
+                    <line x1="-15" y1="0" x2="15" y2="0" stroke="#e0f2fe" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="0" y1="-15" x2="0" y2="15" stroke="#e0f2fe" stroke-width="2.2" stroke-linecap="round"/>
+                  </g>
+                  <circle r="4" fill="#38bdf8"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">FPV</h3>
+              <p class="card-desc">Quad 5 inch · Tiny 65 · Tay điều khiển · Kính FPV</p>
+              <span class="card-cta">
+                Xem chi tiết
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </span>
+            </div>
+          </button>
+
+          <!-- Card 2: Cầu lông -->
+          <button type="button" class="passion-card reveal" data-passion="badminton" aria-haspopup="dialog">
+            <div class="card-top">
+              <span class="card-num">02</span>
+              <span class="card-pill">3 hạng mục</span>
+            </div>
+
+            <div class="card-visual" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Racket -->
+                <g transform="rotate(-38 56 64)">
+                  <ellipse cx="56" cy="40" rx="20" ry="26" stroke="#34d399" stroke-width="2.4" fill="#064e3b" fill-opacity="0.2"/>
+                  <!-- Strings -->
+                  <line x1="48" y1="18" x2="48" y2="62" stroke="#34d399" stroke-opacity="0.3" stroke-width="1"/>
+                  <line x1="56" y1="14" x2="56" y2="66" stroke="#34d399" stroke-opacity="0.3" stroke-width="1"/>
+                  <line x1="64" y1="18" x2="64" y2="62" stroke="#34d399" stroke-opacity="0.3" stroke-width="1"/>
+                  <line x1="38" y1="30" x2="74" y2="30" stroke="#34d399" stroke-opacity="0.3" stroke-width="1"/>
+                  <line x1="36" y1="40" x2="76" y2="40" stroke="#34d399" stroke-opacity="0.3" stroke-width="1"/>
+                  <line x1="38" y1="50" x2="74" y2="50" stroke="#34d399" stroke-opacity="0.3" stroke-width="1"/>
+                  <line x1="56" y1="66" x2="56" y2="90" stroke="#d1fae5" stroke-width="2.6" stroke-linecap="round"/>
+                  <rect x="52" y="88" width="8" height="19" rx="3" fill="#10b981" fill-opacity="0.85"/>
+                </g>
+                <!-- Shuttlecock -->
+                <g class="shuttle-float" transform="translate(82, 24)">
+                  <path d="M8 22 L0 4 L16 4 Z" stroke="#ecfdf5" stroke-width="1.6" fill="#34d399" fill-opacity="0.2" stroke-linejoin="round"/>
+                  <line x1="4" y1="4" x2="6.5" y2="18" stroke="#ecfdf5" stroke-opacity="0.6" stroke-width="1"/>
+                  <line x1="12" y1="4" x2="9.5" y2="18" stroke="#ecfdf5" stroke-opacity="0.6" stroke-width="1"/>
+                  <circle cx="8" cy="24" r="4" fill="#34d399"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">Cầu lông</h3>
+              <p class="card-desc">Vợt thi đấu · Giày · Phụ kiện sân cầu</p>
+              <span class="card-cta">
+                Xem chi tiết
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </span>
+            </div>
+          </button>
+
+          <!-- Card 3: Nhiếp ảnh -->
+          <button type="button" class="passion-card reveal" data-passion="photo" aria-haspopup="dialog">
+            <div class="card-top">
+              <span class="card-num">03</span>
+              <span class="card-pill">1 hạng mục</span>
+            </div>
+
+            <div class="card-visual" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="18" y="34" width="84" height="58" rx="12" stroke="#f59e0b" stroke-width="2.2" fill="#451a03" fill-opacity="0.2"/>
+                <path d="M40 34 L46 24 H74 L80 34" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="88" cy="46" r="3" fill="#f59e0b"/>
+                <rect x="28" y="42" width="12" height="5" rx="2" fill="#fef3c7" fill-opacity="0.7"/>
+                <circle cx="60" cy="63" r="20" stroke="#fef3c7" stroke-width="2" fill="#090a0d"/>
+                <g class="aperture-ring">
+                  <circle cx="60" cy="63" r="13" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="6 4"/>
+                  <line x1="60" y1="50" x2="67" y2="59" stroke="#f59e0b" stroke-opacity="0.8" stroke-width="1.4"/>
+                  <line x1="73" y1="63" x2="64" y2="70" stroke="#f59e0b" stroke-opacity="0.8" stroke-width="1.4"/>
+                  <line x1="60" y1="76" x2="53" y2="67" stroke="#f59e0b" stroke-opacity="0.8" stroke-width="1.4"/>
+                  <line x1="47" y1="63" x2="56" y2="56" stroke="#f59e0b" stroke-opacity="0.8" stroke-width="1.4"/>
+                </g>
+                <circle cx="60" cy="63" r="5" fill="#f59e0b" fill-opacity="0.85"/>
+              </svg>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">Nhiếp ảnh</h3>
+              <p class="card-desc">Máy ảnh · Lưu giữ khoảnh khắc</p>
+              <span class="card-cta">
+                Xem chi tiết
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </span>
+            </div>
+          </button>
+        </div>
+
+        <p class="passions-hint">Mẹo: Khi mở chi tiết, bạn có thể nhấn phím ← / → để chuyển nhanh giữa các đam mê hoặc ESC để đóng.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 <strong>Nguyễn Hoàng Bảo Nam</strong></div>
+      <div>Lớp 12A1 · Trường THCS &amp; THPT Lý Văn Lâm</div>
+    </div>
+  </footer>
+
+  <!-- ========== DETAIL MODAL (CLICK-TO-REVEAL) ========== -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog" id="modalDialog">
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker" id="modalKicker">01 / Đam mê</div>
+          <h3 class="modal-title" id="modalTitle">FPV</h3>
+          <p class="modal-subtitle" id="modalSubtitle"></p>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Đóng chi tiết">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-tabs" id="modalTabs" role="tablist" aria-label="Mục chi tiết"></div>
+
+      <div class="modal-body" id="modalBody"></div>
+
+      <div class="modal-footer">
+        <button type="button" class="modal-nav-btn" id="prevPassionBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span id="prevLabel">Trước</span>
+        </button>
+        <span class="modal-hint">ESC đóng · ← → chuyển mục</span>
+        <button type="button" class="modal-nav-btn" id="nextPassionBtn">
+          <span id="nextLabel">Tiếp</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // ======= DATA FROM INFO.DOCX (100% faithful) =======
+    const PASSION_ORDER = ["fpv", "badminton", "photo"];
+
+    const PASSION_DATA = {
+      fpv: {
+        kicker: "01 / Đam mê",
+        title: "FPV",
+        subtitle: "Chọn từng hạng mục bên dưới: xem ảnh, video bay, thông số chi tiết và link sản phẩm.",
+        accent: "#38bdf8",
+        glow: "rgba(56, 189, 248, 0.16)",
+        tabs: [
+          {
+            id: "quad5",
+            label: "Quad 5 inch",
+            type: "showcase",
+            badge: "FREESTYLE · 6S DIGITAL HD",
+            heading: "QUAD 5 INCH",
+            desc: "Chiếc quad 5 inch chủ lực dùng hệ hình ảnh số DJI O4 Pro, khung Speedybee Master 5 V2 bền bỉ và sóng điều khiển ELRS RP4 TD ổn định.",
+            image: "https://ik.imagekit.io/dp5t5rpjh/SOURCE/5INCH/%E1%BA%A2NH/SpeedyBee%20FPV%20Racing%20Drone.png?updatedAt=1798633023868",
+            imageAlt: "Ảnh Quad 5 inch - Speedybee Master 5 V2",
+            gallery: [
+              { src: "https://ik.imagekit.io/dp5t5rpjh/SOURCE/5INCH/%E1%BA%A2NH/SpeedyBee%20FPV%20Racing%20Drone.png?updatedAt=1798633023868" },
+              { src: "https://ik.imagekit.io/dp5t5rpjh/SOURCE/5INCH/%E1%BA%A2NH/Top-Down%20SpeedyBee%20FPV%20Drone.png?updatedAt=1798633023912" },
+              { src: "https://ik.imagekit.io/dp5t5rpjh/SOURCE/5INCH/%E1%BA%A2NH/stack.jpg?updatedAt=1798633023668" },
+              { src: "https://ik.imagekit.io/dp5t5rpjh/SOURCE/5INCH/%E1%BA%A2NH/DJI-O4-Air-Unit-pro-2.webp?updatedAt=1798633023650" }
+            ],
+            highlights: [
+              "<strong>Khung & động lực:</strong> Speedybee Master 5 V2 kết hợp motor T-Motor Velox V3 2207 1950KV.",
+              "<strong>Hình ảnh số:</strong> DJI O4 Pro truyền hình nét, ghép đôi cùng DJI Goggles V3.",
+              "<strong>Điều khiển & an toàn:</strong> RX ELRS RP4 TD dual antenna kèm GPS BeiTan.",
+              "<strong>Nguồn điện:</strong> Stack GepRC F722-HD V2 BLS 60A & pin Tattu 6S 1300mAh 150C."
+            ],
+            metrics: [
+              { val: "1950<span>KV</span>", lbl: "Motor Velox 2207 V3" },
+              { val: "60<span>A</span>", lbl: "Stack F722-HD V2" },
+              { val: "O4 <span>PRO</span>", lbl: "Digital VTX" },
+              { val: "1300<span>mAh</span>", lbl: "Tattu 150C" }
+            ],
+            combos: [
+              { tabId: "tx", k: "Tay điều khiển", name: "Radiomaster POCKET", sub: "Xem chi tiết TX" },
+              { tabId: "goggles", k: "Kính đi kèm", name: "DJI GOGGLES V3", sub: "Xem chi tiết Goggles" }
+            ],
+            videoFile: "",
+            videoYoutubeId: "46VC3NAbUUM",
+            note: "Thông số linh kiện & link tham khảo nơi bán",
+            items: [
+              { k: "Frame", v: "Speedybee Master 5 V2", url: "https://www.speedybee.com", linkLabel: "Trang hãng" },
+              { k: "Motor", v: "T-Motor Velox V3 2207 1950kv", url: "https://www.tmotorhobby.com", linkLabel: "Trang hãng" },
+              { k: "Prop", v: "HQ Juicy prop J35", url: "https://www.getfpv.com", linkLabel: "GetFPV" },
+              { k: "FC & ESC", v: "STACK GepRC F722-HD V2 BLS 60A", url: "https://geprc.com/product/gep-f722-hd-v2-flight-controller/", linkLabel: "Trang hãng" },
+              { k: "VTX", v: "DJI O4 Pro", url: "https://www.dji.com/o4-air-unit", linkLabel: "Trang hãng" },
+              { k: "RX", v: "Radiomaster ELRS RP4 TD", url: "https://radiomasterrc.com/products/rp4td-expresslrs-2-4ghz-true-diversity-receiver", linkLabel: "Trang hãng" },
+              { k: "GPS", v: "BeiTan", url: "https://www.google.com/search?q=BeiTan+GPS+FPV+drone+buy", linkLabel: "Tìm mua" },
+              { k: "Pin", v: "TATTU 6.0 1300MAH 150C", url: "https://www.tattuworld.com", linkLabel: "Trang hãng" }
+            ]
+          },
+          {
+            id: "tiny65",
+            label: "Tiny 65",
+            type: "showcase",
+            badge: "TINYWHOOP · 1S ANALOG",
+            heading: "TINY 65",
+            desc: "Tinywhoop 65mm siêu nhẹ linh hoạt khi bay trong nhà và góc hẹp, chạy 1S 27000KV cùng VTX analog TBS Unify Pro 32 Nano.",
+            image: "https://ik.imagekit.io/dp5t5rpjh/SOURCE/TINY/PINK%203.jpg?updatedAt=1798633023428",
+            imageAlt: "Ảnh Tiny 65 - BETAFPV Air 65 Champion",
+            gallery: [
+              { src: "https://ik.imagekit.io/dp5t5rpjh/SOURCE/TINY/PINK.png?updatedAt=1798633023440" },
+              { src: "https://ik.imagekit.io/dp5t5rpjh/SOURCE/TINY/PINK%202.png?updatedAt=1798633023503" },
+              { src: "https://ik.imagekit.io/dp5t5rpjh/SOURCE/TINY/MOTOR.avif?updatedAt=1798633023428https://ik.imagekit.io/dp5t5rpjh/SOURCE/TINY/MOTOR.avif?updatedAt=1798633023393" },
+              { src: "https://ik.imagekit.io/dp5t5rpjh/SOURCE/TINY/VTX.png?updatedAt=1798633023467" }
+            ],
+            highlights: [
+              "<strong>Khung siêu nhẹ:</strong> BETAFPV Air 65 Champion kết hợp cánh HQ 31mm 3 lá.",
+              "<strong>Động lực bốc:</strong> Motor BETAFPV 0702SE II 27000KV tối ưu cho bay indoor.",
+              "<strong>Bo mạch AIO & VTX:</strong> MEPSKING SZ F411 1S 15A + TBS Unify Pro 32 Nano 5.8GHz.",
+              "<strong>Camera & pin:</strong> LDARC C199 2.0, sóng ELRS RP1 và pin Ovonic 300mAh 100C."
+            ],
+            metrics: [
+              { val: "27000<span>KV</span>", lbl: "Motor 0702SE II" },
+              { val: "15<span>A</span>", lbl: "AIO 1S F411" },
+              { val: "5.8<span>GHz</span>", lbl: "TBS Nano VTX" },
+              { val: "300<span>mAh</span>", lbl: "Ovonic 100C" }
+            ],
+            combos: [
+              { tabId: "tx", k: "Tay điều khiển", name: "Radiomaster POCKET", sub: "Xem chi tiết TX" },
+              { tabId: "goggles", k: "Kính đi kèm", name: "BETAFPV VR03", sub: "Xem chi tiết Goggles" }
+            ],
+            videoFile: "",
+            videoYoutubeId: "BKDZQSdmrcA",
+            note: "Thông số linh kiện & link tham khảo nơi bán",
+            items: [
+              { k: "Frame", v: "BETAFPV Air 65 Champion", url: "https://betafpv.com/products/air65-ii-brushless-whoop-quadcopter", linkLabel: "Trang hãng" },
+              { k: "Motor", v: "BETAFPV 0702SE II 27000kv", url: "https://betafpv.com", linkLabel: "Trang hãng" },
+              { k: "Prop", v: "HQ Prop 31mm Ultralight 3-Blade Propellers", url: "https://www.hqprop.com", linkLabel: "Trang hãng" },
+              { k: "FC & ESC", v: "MEPSKING SZ F411 AIO 1S 15A", url: "https://www.google.com/search?q=MEPSKING+SZ+F411+AIO+1S+15A+buy", linkLabel: "Tìm mua" },
+              { k: "VTX", v: "TBS Unify Pro 32 Nano 5.8GHZ v1.1", url: "https://www.team-blacksheep.com/products/prod:unifypro32_nano", linkLabel: "Trang hãng" },
+              { k: "Cam", v: "LDARC C199 2.0", url: "https://www.google.com/search?q=LDARC+C199+2.0+FPV+camera+buy", linkLabel: "Tìm mua" },
+              { k: "RX", v: "Radiomaster ELRS RP1", url: "https://radiomasterrc.com/products/rp1-expresslrs-2-4ghz-nano-receiver", linkLabel: "Trang hãng" },
+              { k: "Pin", v: "Ovonic 300MAH 100C", url: "https://www.google.com/search?q=Ovonic+300mAh+100C+1S+LiPo+buy", linkLabel: "Tìm mua" }
+            ]
+          },
+          {
+            id: "tx",
+            label: "TX",
+            type: "devices",
+            heading: "Tay điều khiển (TX)",
+            note: "Thiết bị điều khiển dùng chung cho cả Quad 5 inch và Tiny 65",
+            devices: [
+              {
+                label: "Transmitter · ELRS",
+                name: "Radiomaster POCKET",
+                meta: "Tay điều khiển nhỏ gọn, cơ động, chuẩn sóng ExpressLRS dùng cho cả Quad 5 inch và Tiny 65.",
+                image: "https://ik.imagekit.io/dp5t5rpjh/SOURCE/TX/POCKET.webp" ,
+                url: "https://radiomasterrc.com/collections/pocket-radio",
+                linkLabel: "Xem sản phẩm"
+              }
+            ]
+          },
+          {
+            id: "goggles",
+            label: "Goggles",
+            type: "devices",
+            heading: "Kính FPV (Goggles)",
+            note: "Hai chiếc kính dùng cho hệ Digital HD và Analog 5.8GHz",
+            devices: [
+              {
+                label: "Digital HD",
+                name: "DJI GOGGLES V3",
+                meta: "Dùng với hệ truyền hình ảnh số DJI O4 Pro trên chiếc Quad 5 inch.",
+                image: "https://ik.imagekit.io/dp5t5rpjh/SOURCE/GOGGLE/G3.jpg?updatedAt=1798638132347",
+                url: "https://www.dji.com/goggles-3",
+                linkLabel: "Xem sản phẩm"
+              },
+              {
+                label: "Analog 5.8GHz",
+                name: "BETAFPV VR03",
+                meta: "Dùng với hệ truyền hình ảnh analog 5.8GHz trên chiếc Tiny 65.",
+                image: "https://ik.imagekit.io/dp5t5rpjh/SOURCE/GOGGLE/VR03.webp",
+                url: "https://support.betafpv.com/hc/en-us/articles/10752175209753-Manual-for-VR03-Goggles",
+                linkLabel: "Thông tin hãng"
+              }
+            ]
+          }
+        ]
+      },
+      badminton: {
+        kicker: "02 / Đam mê",
+        title: "Cầu lông",
+        subtitle: "Những món đồ mình đang mang ra sân.",
+        accent: "#34d399",
+        glow: "rgba(52, 211, 153, 0.16)",
+        tabs: [
+          {
+            id: "rackets",
+            label: "Vợt",
+            type: "cards",
+            heading: "Vợt cầu lông",
+            note: "2 cây vợt đang sử dụng",
+            cards: [
+              { label: "Vợt 01", name: "Lining Halbertec 2000", meta: "Thương hiệu Lining" },
+              { label: "Vợt 02", name: "Victor AuraSpeed 9990k", meta: "Thương hiệu Victor" }
+            ]
+          },
+          {
+            id: "shoes",
+            label: "Giày",
+            type: "cards",
+            heading: "Giày cầu lông",
+            note: "Đôi giày đồng hành trên sân",
+            cards: [
+              { label: "Giày", name: "Yonex Aerus Z 2025", meta: "Thương hiệu Yonex" }
+            ]
+          },
+          {
+            id: "socks",
+            label: "Tất",
+            type: "cards",
+            heading: "Tất cầu lông",
+            note: "Phụ kiện đi kèm",
+            cards: [
+              { label: "Tất", name: "Bumbee", meta: "Thương hiệu Bumbee" }
+            ]
+          }
+        ]
+      },
+      photo: {
+        kicker: "03 / Đam mê",
+        title: "Nhiếp ảnh",
+        subtitle: "Thiết bị ghi lại những khoảnh khắc của mình.",
+        accent: "#f59e0b",
+        glow: "rgba(245, 158, 11, 0.16)",
+        tabs: [
+          {
+            id: "camera",
+            label: "Máy ảnh",
+            type: "cards",
+            heading: "Máy ảnh",
+            note: "Thiết bị chụp ảnh hiện tại",
+            cards: [
+              { label: "Camera", name: "Sony DSC570", meta: "Máy ảnh Sony" }
+            ]
+          }
+        ]
+      }
+    };
+
+    const PASSION_LABELS = {
+      fpv: "FPV",
+      badminton: "Cầu lông",
+      photo: "Nhiếp ảnh"
+    };
+
+    // ======= ELEMENTS =======
+    const modalBackdrop = document.getElementById("detailModal");
+    const modalDialog = document.getElementById("modalDialog");
+    const modalKicker = document.getElementById("modalKicker");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSubtitle = document.getElementById("modalSubtitle");
+    const modalTabs = document.getElementById("modalTabs");
+    const modalBody = document.getElementById("modalBody");
+    const modalClose = document.getElementById("modalClose");
+    const prevBtn = document.getElementById("prevPassionBtn");
+    const nextBtn = document.getElementById("nextPassionBtn");
+    const prevLabel = document.getElementById("prevLabel");
+    const nextLabel = document.getElementById("nextLabel");
+    const toastEl = document.getElementById("toast");
+
+    let currentPassion = null;
+    let currentTabIndex = 0;
+    let lastTriggerEl = null;
+    let toastTimer;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function buildQuadIconSvg() {
+      return `
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M26 26 L94 94 M94 26 L26 94" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
+          <rect x="47" y="42" width="26" height="36" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+          <circle cx="60" cy="48" r="3" fill="#38bdf8"/>
+          <circle cx="26" cy="26" r="18" stroke="#38bdf8" stroke-opacity="0.45" stroke-dasharray="5 4" stroke-width="1.6"/>
+          <circle cx="94" cy="26" r="18" stroke="#38bdf8" stroke-opacity="0.45" stroke-dasharray="5 4" stroke-width="1.6"/>
+          <circle cx="26" cy="94" r="18" stroke="#38bdf8" stroke-opacity="0.45" stroke-dasharray="5 4" stroke-width="1.6"/>
+          <circle cx="94" cy="94" r="18" stroke="#38bdf8" stroke-opacity="0.45" stroke-dasharray="5 4" stroke-width="1.6"/>
+          <circle cx="26" cy="26" r="4.5" fill="#38bdf8"/>
+          <circle cx="94" cy="26" r="4.5" fill="#38bdf8"/>
+          <circle cx="26" cy="94" r="4.5" fill="#38bdf8"/>
+          <circle cx="94" cy="94" r="4.5" fill="#38bdf8"/>
+        </svg>`;
+    }
+
+    function buildMediaFrame(src, alt, label, frameId) {
+      const idAttr = frameId ? ` id="${frameId}"` : "";
+      return `
+        <div class="media-frame"${idAttr}>
+          <img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="media-placeholder" style="display:none;">
+            ${buildQuadIconSvg()}
+            <div class="media-ph-title">${escapeHtml(label)}</div>
+            <div class="media-ph-path">Thêm ảnh: ${escapeHtml(src)}</div>
+          </div>
+        </div>`;
+    }
+
+    function renderTabContent(tab) {
+      if (tab.type === "showcase") {
+        const heroSectionId = `hero-${tab.id}`;
+        const metricsSectionId = `metrics-${tab.id}`;
+        const videoSectionId = `video-${tab.id}`;
+        const specsSectionId = `specs-${tab.id}`;
+        const comboSectionId = `combo-${tab.id}`;
+        const mainFrameId = `main-frame-${tab.id}`;
+
+        const thumbsMarkup = (tab.gallery || [])
+          .map(
+            (g, i) => `
+            <button type="button" class="thumb-btn ${i === 0 ? "active" : ""}" data-src="${escapeHtml(g.src)}" data-label="${escapeHtml(tab.label + (g.label ? " — " + g.label : ""))}">
+              <img src="${escapeHtml(g.src)}" alt="${escapeHtml(g.label || "")}" onerror="this.style.display='none';" />
+              <span>${escapeHtml(g.label || "")}</span>
+            </button>`
+          )
+          .join("");
+
+        const highlightsMarkup = (tab.highlights || [])
+          .map((h) => `<li>${h}</li>`)
+          .join("");
+
+        const metricsMarkup = (tab.metrics || [])
+          .map(
+            (m) => `
+            <div class="metric-tile">
+              <div class="metric-val">${m.val}</div>
+              <div class="metric-lbl">${escapeHtml(m.lbl)}</div>
+            </div>`
+          )
+          .join("");
+
+        const combosMarkup = (tab.combos || [])
+          .map(
+            (c) => `
+            <button type="button" class="combo-card" data-jump-tab="${escapeHtml(c.tabId)}">
+              <div>
+                <div class="combo-k">${escapeHtml(c.k)}</div>
+                <div class="combo-name">${escapeHtml(c.name)}</div>
+                <div class="combo-sub">${escapeHtml(c.sub)}</div>
+              </div>
+              <svg class="combo-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>`
+          )
+          .join("");
+
+        const rows = tab.items
+          .map(
+            (item) => `
+            <div class="spec-item with-link">
+              <span class="spec-k">${escapeHtml(item.k)}</span>
+              <span class="spec-v">${escapeHtml(item.v)}</span>
+              <a class="buy-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(item.linkLabel)} ${escapeHtml(item.v)}">
+                ${escapeHtml(item.linkLabel || "Mua")}
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+            </div>`
+          )
+          .join("");
+
+        let videoMarkup = "";
+        if (tab.videoYoutubeId) {
+          videoMarkup = `<div class="video-frame"><iframe src="https://www.youtube.com/embed/${escapeHtml(tab.videoYoutubeId)}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+        } else {
+          videoMarkup = `
+            <video controls preload="metadata" loop autoplay muted playsinline style="display:none;"
+                   onloadedmetadata="this.style.display='block'; this.nextElementSibling.style.display='none'; this.play().catch(()=>{});"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                   ondblclick="if(this.requestFullscreen)this.requestFullscreen();">
+              <source src="${escapeHtml(tab.videoFile)}" type="video/mp4" />
+            </video>
+            <div class="video-placeholder">
+              <div class="play-ring" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </div>
+              <div class="video-ph-title">Khu vực video bay của ${escapeHtml(tab.label)}</div>
+              <div class="video-ph-sub">Chép file video thật vào thư mục dự án hoặc dán YouTube ID vào cấu hình là khung này sẽ tự phát video.</div>
+              <div class="video-ph-paths">
+                <span class="media-ph-path">${escapeHtml(tab.videoFile)}</span>
+                <span class="media-ph-path">hoặc videoYoutubeId</span>
+              </div>
+            </div>`;
+        }
+
+        modalBody.innerHTML = `
+          <div class="detail-panel showcase-stack">
+            <!-- 1. PRODUCT HERO: GALLERY (TRÁI) + TÊN & ĐIỂM NỔI BẬT (PHẢI) -->
+            <div class="showcase-hero" id="${heroSectionId}">
+              <div class="gallery-col">
+                ${buildMediaFrame(tab.image, tab.imageAlt, `Ảnh ${tab.label} — Góc chính`, mainFrameId)}
+                <div class="thumb-strip" role="group" aria-label="Chọn góc ảnh">${thumbsMarkup}</div>
+              </div>
+              <div class="showcase-info">
+                <span class="showcase-badge">${escapeHtml(tab.badge)}</span>
+                <h4 class="showcase-name">${escapeHtml(tab.heading)}</h4>
+                <p class="showcase-desc">${escapeHtml(tab.desc)}</p>
+                <ul class="bullet-points">${highlightsMarkup}</ul>
+                <div class="showcase-actions">
+                  <button type="button" class="jump-btn primary" data-scroll-to="${videoSectionId}">
+                    Xem video bay
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+                  </button>
+                  <button type="button" class="jump-btn ghost" data-scroll-to="${specsSectionId}">Thông số &amp; Link</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- STICKY SECTION JUMP BAR (BETAFPV style) -->
+            <nav class="sticky-jump-bar" aria-label="Chuyển nhanh mục">
+              <button type="button" class="jump-nav-link" data-scroll-to="${heroSectionId}">Tổng quan</button>
+              <button type="button" class="jump-nav-link" data-scroll-to="${metricsSectionId}">Điểm nổi bật</button>
+              <button type="button" class="jump-nav-link" data-scroll-to="${videoSectionId}">Video bay</button>
+              <button type="button" class="jump-nav-link" data-scroll-to="${specsSectionId}">Thông số &amp; Link mua</button>
+              <button type="button" class="jump-nav-link" data-scroll-to="${comboSectionId}">Thiết bị</button>
+            </nav>
+
+            <!-- 2. KEY METRICS STRIP -->
+            <div class="metric-strip" id="${metricsSectionId}">${metricsMarkup}</div>
+
+            <!-- 3. VIDEO KHI BAY -->
+            <div class="showcase-section" id="${videoSectionId}">
+              <div class="subsec-head">
+                <div>
+                  <div class="subsec-kicker">01 / Flight Footage</div>
+                  <div class="subsec-title">Video khi bay</div>
+                </div>
+              </div>
+              <div class="video-frame">${videoMarkup}</div>
+            </div>
+
+            <!-- 4. THÔNG TIN CHI TIẾT + LINK BÁN SẢN PHẨM -->
+            <div class="showcase-section" id="${specsSectionId}">
+              <div class="subsec-head">
+                <div>
+                  <div class="subsec-kicker">02 / Specifications &amp; Links</div>
+                  <div class="subsec-title">Thông số kỹ thuật &amp; Link sản phẩm</div>
+                  <div class="subsec-note">${escapeHtml(tab.note)}</div>
+                </div>
+                <button type="button" class="copy-chip" id="copySpecsBtn">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  Copy cấu hình
+                </button>
+              </div>
+              <div class="spec-list">${rows}</div>
+            </div>
+
+            <!-- 5. THIẾT BỊ ĐI KÈM -->
+            <div class="showcase-section" id="${comboSectionId}">
+              <div class="subsec-head">
+                <div>
+                  <div class="subsec-kicker">03 / Recommended Combo</div>
+                  <div class="subsec-title">Thiết bị khi bay </div>
+                </div>
+              </div>
+              <div class="combo-grid">${combosMarkup}</div>
+            </div>
+          </div>
+        `;
+
+        // Gallery thumbnail switcher
+        const mainFrame = document.getElementById(mainFrameId);
+        modalBody.querySelectorAll(".thumb-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            modalBody.querySelectorAll(".thumb-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            const img = mainFrame.querySelector("img");
+            const ph = mainFrame.querySelector(".media-placeholder");
+            const phTitle = ph.querySelector(".media-ph-title");
+            const phPath = ph.querySelector(".media-ph-path");
+            phTitle.textContent = btn.dataset.label;
+            phPath.textContent = `Thêm ảnh: ${btn.dataset.src}`;
+            img.style.display = "block";
+            ph.style.display = "none";
+            img.src = btn.dataset.src;
+            img.alt = btn.dataset.label;
+          });
+        });
+
+        // Smooth jump buttons inside modal
+        modalBody.querySelectorAll("[data-scroll-to]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = document.getElementById(btn.dataset.scrollTo);
+            if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+
+        // Jump to paired TX / Goggles tab
+        modalBody.querySelectorAll("[data-jump-tab]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tabs = PASSION_DATA[currentPassion].tabs;
+            const idx = tabs.findIndex((t) => t.id === btn.dataset.jumpTab);
+            if (idx >= 0) {
+              const btnEl = modalTabs.querySelector(`[data-tab-idx="${idx}"]`);
+              if (btnEl) btnEl.click();
+            }
+          });
+        });
+
+        document.getElementById("copySpecsBtn").addEventListener("click", () => {
+          const text = [tab.heading, ...tab.items.map((i) => `+ ${i.k}: ${i.v}`)].join("\n");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(
+              () => showToast(`Đã copy cấu hình ${tab.label}`),
+              () => showToast("Không thể copy tự động")
+            );
+          } else {
+            showToast("Trình duyệt không hỗ trợ copy tự động");
+          }
+        });
+        modalBody.scrollTop = 0;
+      } else if (tab.type === "devices") {
+        const list = tab.devices
+          .map(
+            (d) => `
+            <div class="device-row">
+              ${buildMediaFrame(d.image, `Ảnh ${d.name}`, d.name)}
+              <div class="device-info">
+                <span class="showcase-badge">${escapeHtml(d.label)}</span>
+                <h4 class="device-name">${escapeHtml(d.name)}</h4>
+                <p class="device-meta">${escapeHtml(d.meta)}</p>
+                <div class="showcase-actions">
+                  <a class="jump-btn primary" href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer">
+                    ${escapeHtml(d.linkLabel || "Xem sản phẩm")}
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>`
+          )
+          .join("");
+
+        modalBody.innerHTML = `
+          <div class="detail-panel">
+            <div class="detail-top-row">
+              <div>
+                <div class="detail-heading">${escapeHtml(tab.heading)}</div>
+                <div class="detail-note">${escapeHtml(tab.note)}</div>
+              </div>
+            </div>
+            <div class="device-stack">${list}</div>
+          </div>
+        `;
+        modalBody.scrollTop = 0;
+      } else if (tab.type === "specs") {
+        const rows = tab.items
+          .map(
+            (item) => `
+            <div class="spec-item">
+              <span class="spec-k">${escapeHtml(item.k)}</span>
+              <span class="spec-v">${escapeHtml(item.v)}</span>
+            </div>`
+          )
+          .join("");
+
+        modalBody.innerHTML = `
+          <div class="detail-panel">
+            <div class="detail-top-row">
+              <div>
+                <div class="detail-heading">${escapeHtml(tab.heading)}</div>
+                <div class="detail-note">${escapeHtml(tab.note)}</div>
+              </div>
+              <button type="button" class="copy-chip" id="copySpecsBtn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy cấu hình
+              </button>
+            </div>
+            <div class="spec-list">${rows}</div>
+          </div>
+        `;
+
+        document.getElementById("copySpecsBtn").addEventListener("click", () => {
+          const text = [tab.heading, ...tab.items.map((i) => `+ ${i.k}: ${i.v}`)].join("\n");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(
+              () => showToast(`Đã copy cấu hình ${tab.label}`),
+              () => showToast("Không thể copy tự động")
+            );
+          } else {
+            showToast("Trình duyệt không hỗ trợ copy tự động");
+          }
+        });
+        modalBody.scrollTop = 0;
+      } else {
+        const cards = tab.cards
+          .map(
+            (c) => `
+            <div class="gear-card">
+              <div class="gear-card-label">${escapeHtml(c.label)}</div>
+              <div class="gear-card-name">${escapeHtml(c.name)}</div>
+              <div class="gear-card-meta">${escapeHtml(c.meta)}</div>
+            </div>`
+          )
+          .join("");
+
+        modalBody.innerHTML = `
+          <div class="detail-panel">
+            <div class="detail-top-row">
+              <div>
+                <div class="detail-heading">${escapeHtml(tab.heading)}</div>
+                <div class="detail-note">${escapeHtml(tab.note)}</div>
+              </div>
+            </div>
+            <div class="gear-cards">${cards}</div>
+          </div>
+        `;
+        modalBody.scrollTop = 0;
+      }
+    }
+
+    function openPassion(key, triggerEl) {
+      const data = PASSION_DATA[key];
+      if (!data) return;
+
+      currentPassion = key;
+      currentTabIndex = 0;
+      if (triggerEl) lastTriggerEl = triggerEl;
+
+      modalDialog.style.setProperty("--modal-accent", data.accent);
+      modalDialog.style.setProperty("--modal-glow", data.glow);
+      modalKicker.textContent = data.kicker;
+      modalTitle.textContent = data.title;
+      modalSubtitle.textContent = data.subtitle;
+
+      // Render sub-tabs
+      if (data.tabs.length > 1) {
+        modalTabs.style.display = "flex";
+        modalTabs.innerHTML = data.tabs
+          .map(
+            (t, idx) =>
+              `<button type="button" class="modal-tab ${idx === 0 ? "active" : ""}" role="tab" aria-selected="${idx === 0}" data-tab-idx="${idx}">${escapeHtml(t.label)}</button>`
+          )
+          .join("");
+
+        modalTabs.querySelectorAll(".modal-tab").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.tabIdx);
+            currentTabIndex = idx;
+            modalTabs.querySelectorAll(".modal-tab").forEach((b, i) => {
+              const active = i === idx;
+              b.classList.toggle("active", active);
+              b.setAttribute("aria-selected", String(active));
+            });
+            renderTabContent(data.tabs[idx]);
+          });
+        });
+      } else {
+        modalTabs.style.display = "none";
+        modalTabs.innerHTML = "";
+      }
+
+      // Render initial tab
+      renderTabContent(data.tabs[0]);
+      modalBody.scrollTop = 0;
+
+      // Prev / Next labels
+      const pos = PASSION_ORDER.indexOf(key);
+      const prevKey = PASSION_ORDER[(pos - 1 + PASSION_ORDER.length) % PASSION_ORDER.length];
+      const nextKey = PASSION_ORDER[(pos + 1) % PASSION_ORDER.length];
+      prevLabel.textContent = PASSION_LABELS[prevKey];
+      nextLabel.textContent = PASSION_LABELS[nextKey];
+      prevBtn.dataset.target = prevKey;
+      nextBtn.dataset.target = nextKey;
+
+      // Open modal
+      modalBackdrop.classList.add("open");
+      modalBackdrop.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      modalClose.focus({ preventScroll: true });
+    }
+
+    function closeModal() {
+      if (!modalBackdrop.classList.contains("open")) return;
+      modalBackdrop.classList.remove("open");
+      modalBackdrop.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      if (lastTriggerEl) {
+        lastTriggerEl.focus({ preventScroll: true });
+      }
+    }
+
+    // Card triggers
+    document.querySelectorAll(".passion-card").forEach((card) => {
+      card.addEventListener("click", () => openPassion(card.dataset.passion, card));
+    });
+
+    // Quick button in Hero
+    document.getElementById("quickFpvBtn").addEventListener("click", (e) => {
+      openPassion("fpv", e.currentTarget);
+    });
+
+    // Close controls
+    modalClose.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    // Prev / Next passion
+    prevBtn.addEventListener("click", () => openPassion(prevBtn.dataset.target));
+    nextBtn.addEventListener("click", () => openPassion(nextBtn.dataset.target));
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (!modalBackdrop.classList.contains("open")) return;
+      if (e.key === "Escape") closeModal();
+      if (e.key === "ArrowRight") openPassion(nextBtn.dataset.target);
+      if (e.key === "ArrowLeft") openPassion(prevBtn.dataset.target);
+    });
+
+    // ======= AGE DISPLAY (from DOB 06/07/2009) =======
+    (function updateAge() {
+      const now = new Date();
+      let age = now.getFullYear() - 2009;
+      const beforeBirthday =
+        now.getMonth() < 6 || (now.getMonth() === 6 && now.getDate() < 6);
+      if (beforeBirthday) age -= 1;
+      const el = document.getElementById("ageLabel");
+      if (el && age > 0) {
+        el.textContent = `${age} tuổi · 03 đam mê`;
+      }
+    })();
+
+    // ======= SCROLL PROGRESS & ACTIVE NAV =======
+    const scrollBar = document.getElementById("scrollBar");
+    const navLinks = document.querySelectorAll(".nav-menu a");
+    const aboutSec = document.getElementById("about");
+    const passionsSec = document.getElementById("passions");
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+        scrollBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+
+        const nearBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40;
+        const activeId =
+          nearBottom || window.scrollY + window.innerHeight * 0.42 >= passionsSec.offsetTop
+            ? "passions"
+            : "about";
+        navLinks.forEach((a) => {
+          a.classList.toggle("active", a.getAttribute("href") === `#${activeId}`);
+        });
+      },
+      { passive: true }
+    );
+
+    // ======= SCROLL REVEAL =======
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.04, rootMargin: "0px 0px 40px 0px" }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>
